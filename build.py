@@ -14,9 +14,7 @@ INNER_STYLE = 'gc-inner-v4.css'
 INNER_SCRIPT = 'gc-inner-v4.js'
 INNER_VERSIONS = {name: sha256((DIST / name).read_bytes()).hexdigest()[:10] for name in (INNER_STYLE, INNER_SCRIPT, 'app.js')}
 DATA = json.loads((ROOT / 'src/content.json').read_text(encoding="utf-8"))
-PREVIEW_ORIGIN = 'https://goldcoastcommercialrepairscomau.vercel.app'
-PRODUCTION_ORIGIN = 'https://goldcoastcommercialrepairs.com.au'
-ORIGIN = PREVIEW_ORIGIN
+ORIGIN = 'https://www.goldcoastcommercialrepairs.com.au'
 PRODUCTION = False
 CANONICAL_URLS = []
 
@@ -270,6 +268,5 @@ if __name__ == '__main__':
         for pattern in ('*.css', '*.js'):
             for asset in DIST.glob(pattern):
                 copy2(asset, OUT / asset.name)
-        ORIGIN = PRODUCTION_ORIGIN
         PRODUCTION = True
     build()

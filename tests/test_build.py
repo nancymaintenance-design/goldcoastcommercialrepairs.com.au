@@ -38,7 +38,7 @@ runpy.run_path('build.py', run_name='__main__')
         preview_home = (dist / 'index.html').read_bytes()
         artifacts = ROOT / 'artifacts'
         artifacts.mkdir(exist_ok=True)
-        origin = 'https://goldcoastcommercialrepairs.com.au'
+        origin = 'https://www.goldcoastcommercialrepairs.com.au'
         with TemporaryDirectory(dir=artifacts) as scratch:
             output = Path(scratch) / 'production'
             result = subprocess.run(
@@ -82,7 +82,12 @@ runpy.run_path('build.py', run_name='__main__')
                     self.assertEqual([item['item'] for item in crumbs], urls + [canonical])
                     self.assertIn('<li aria-current="page">', html)
                 preview_html = (dist / page.relative_to(output)).read_text(encoding='utf-8')
-                self.assertEqual(html.split('</head>', 1)[1], preview_html.split('</head>', 1)[1])
+                self.assertIn('<meta name="robots" content="noindex,nofollow">', preview_html)
+                production_without_default = html.replace(
+                    f'<link rel="alternate" hreflang="x-default" href="{origin + en_route}">', '',
+                )
+                preview_without_robots = preview_html.replace('<meta name="robots" content="noindex,nofollow">', '')
+                self.assertEqual(production_without_default, preview_without_robots)
             self.assertEqual(len(expected), 68)
             self.assertEqual(locations, sorted(expected))
             self.assertEqual(

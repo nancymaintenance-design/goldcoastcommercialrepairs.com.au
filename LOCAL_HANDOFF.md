@@ -54,7 +54,7 @@ python tests/interactions.py
 
 待确认既有 GitHub 仓库、Vercel 项目、实际生产分支后，先核对远端默认分支和未同步改动，再整合；不另建同名项目。预期静态部署参数为项目根目录、构建命令 `python3 build.py`、产物目录 `dist`、不启用单页应用全路径重写。正式运行时需提供 Python 3.10+。
 
-在原目标的预览部署验证：目录式路径、无斜杠至有斜杠规范化、嵌套页面直接打开和刷新、不存在路径返回自定义 404 且 HTTP 状态为 404。正式域名确定前保持 noindex 和 robots 禁抓；本轮保留原预览 canonical/hreflang。
+在原目标的预览部署验证：目录式路径、无斜杠至有斜杠规范化、嵌套页面直接打开和刷新、不存在路径返回自定义 404 且 HTTP 状态为 404。日常构建保留 noindex 和 robots 禁抓。canonical、hreflang、BreadcrumbList 和社交图片统一使用正式的 www 域名。
 
 正式候选输出使用独立目录。当前 `dist` 继续作为本地和 Vercel 演示站的预览产物。
 
@@ -62,7 +62,7 @@ python tests/interactions.py
 python build.py --production-dir artifacts/gold-coast-production
 ```
 
-选一个尚未存在的输出目录。候选目录包含页面和静态资源。正式页面的 canonical、双向 hreflang、x-default 和社交图片使用 `https://goldcoastcommercialrepairs.com.au`，sitemap 由构建时的规范路径生成并在 robots 中声明。正式内容页允许索引，404 保留 noindex。日常运行 `python build.py` 时，`dist` 继续禁止抓取和索引。
+选一个尚未存在的输出目录。候选目录包含页面和静态资源。正式页面的 canonical、双向 hreflang、x-default 和社交图片使用 `https://www.goldcoastcommercialrepairs.com.au`，sitemap 由构建时的规范路径生成并在 robots 中声明。正式内容页允许索引，404 保留 noindex。日常运行 `python build.py` 时，`dist` 继续禁止抓取和索引。
 
 正式启用前验证域名 DNS、HTTPS、生产构建路径、站点地图及未知路径的 404 状态。结构化数据使用已确认的公司资料。
 
