@@ -5,6 +5,7 @@ from xml.etree import ElementTree as ET
 from html import escape
 from hashlib import sha256
 import json
+import os
 from src.inner_pages_v4 import KINDS, load_catalog, render_detail
 
 ROOT = Path(__file__).resolve().parent
@@ -256,8 +257,11 @@ def build():
 
 if __name__ == '__main__':
     parser = ArgumentParser(description='Build the Gold Coast static site')
-    parser.add_argument('--production-dir', type=Path, metavar='DIRECTORY',
-                        help='Write indexable output to a new directory outside dist')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--production-dir', type=Path, metavar='DIRECTORY',
+                      help='Write indexable output to a new directory outside dist')
+    mode.add_argument('--vercel', action='store_true',
+                      help='Build dist for Vercel, with indexing enabled only in opted-in production')
     args = parser.parse_args()
     if args.production_dir is not None:
         OUT = args.production_dir.resolve()
@@ -269,4 +273,9 @@ if __name__ == '__main__':
             for asset in DIST.glob(pattern):
                 copy2(asset, OUT / asset.name)
         PRODUCTION = True
+    elif args.vercel:
+        PRODUCTION = (
+            os.environ.get('VERCEL_ENV') == 'production'
+            and os.environ.get('GOLD_COAST_INDEXING') == '1'
+        )
     build()

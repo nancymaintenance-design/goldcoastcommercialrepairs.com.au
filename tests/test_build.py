@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from shutil import copy2, copytree
 from pathlib import Path
 import subprocess
 import sys
@@ -31,6 +32,40 @@ runpy.run_path('build.py', run_name='__main__')
         self.assertIn('黄金海岸', (ROOT / 'dist/zh/index.html').read_text(encoding='utf-8'))
         self.assertEqual(len(list((ROOT / 'dist').rglob('*.html'))), 69)
 
+    def test_vercel_indexing_requires_production_and_opt_in(self):
+        artifacts = ROOT / 'artifacts'
+        artifacts.mkdir(exist_ok=True)
+        preview_robots = (ROOT / 'dist/robots.txt').read_bytes()
+        config = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))
+        build_command = config['buildCommand'].split()
+        output_directory = config['outputDirectory']
+        with TemporaryDirectory(dir=artifacts) as scratch:
+            project = Path(scratch)
+            dist = project / output_directory
+            copy2(ROOT / build_command[1], project)
+            copytree(ROOT / 'src', project / 'src')
+            copytree(ROOT / 'dist', dist)
+            for target, enabled, indexable in (
+                ('production', '1', True),
+                ('preview', '1', False),
+                ('production', None, False),
+                (None, '1', False),
+            ):
+                with self.subTest(target=target, enabled=enabled):
+                    env = os.environ.copy()
+                    for key, value in (('VERCEL_ENV', target), ('GOLD_COAST_INDEXING', enabled)):
+                        env.pop(key, None)
+                        if value is not None:
+                            env[key] = value
+                    result = subprocess.run(
+                        [sys.executable, *build_command[1:]], cwd=project, env=env, capture_output=True,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+                    self.assertEqual((dist / 'sitemap.xml').is_file(), indexable)
+                    self.assertEqual((dist / 'robots.txt').read_bytes() == preview_robots, not indexable)
+                    for route in ('index.html', 'zh/index.html'):
+                        self.assertEqual(b'noindex' in (dist / route).read_bytes(), not indexable)
+                    self.assertIn(b'content="noindex"', (dist / '404.html').read_bytes())
 
     def test_production_metadata_and_sitemap_are_isolated_from_preview(self):
         dist = ROOT / 'dist'
