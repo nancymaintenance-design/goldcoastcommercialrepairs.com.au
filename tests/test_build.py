@@ -86,6 +86,8 @@ runpy.run_path('build.py', run_name='__main__')
                 loc.text for loc in ET.parse(output / 'sitemap.xml').iter(f'{namespace}loc')
             ]
             expected = set()
+            organization_id = origin + '/#organization'
+            entity_counts = {'Organization': 0, 'Service': 0, 'Article': 0}
             for page in output.rglob('index.html'):
                 parts = page.relative_to(output).parent.parts
                 route = '/' + '/'.join(parts) + '/' if parts else '/'
@@ -100,15 +102,15 @@ runpy.run_path('build.py', run_name='__main__')
                 self.assertIn(f'hreflang="x-default" href="{origin + en_route}"', html)
                 self.assertIn(f'property="og:image" content="{origin}/assets/', html)
                 self.assertNotIn('<meta name="robots"', html)
-                match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html)
+                schemas = {
+                    item['@type']: item
+                    for item in map(json.loads, re.findall(r'<script type="application/ld\+json">(.*?)</script>', html))
+                }
                 if en_route == '/':
-                    self.assertIsNone(match)
+                    self.assertNotIn('BreadcrumbList', schemas)
                     self.assertNotIn('class="site-breadcrumbs"', html)
                 else:
-                    self.assertIsNotNone(match)
-                    schema = json.loads(match.group(1))
-                    self.assertEqual(schema['@type'], 'BreadcrumbList')
-                    crumbs = schema['itemListElement']
+                    crumbs = schemas['BreadcrumbList']['itemListElement']
                     self.assertEqual([item['position'] for item in crumbs], list(range(1, len(crumbs) + 1)))
                     prefix = '/zh' if route.startswith('/zh/') else ''
                     urls = [origin + prefix + '/']
@@ -116,6 +118,21 @@ runpy.run_path('build.py', run_name='__main__')
                         urls.append(origin + prefix + '/' + en_parts[0] + '/')
                     self.assertEqual([item['item'] for item in crumbs], urls + [canonical])
                     self.assertIn('<li aria-current="page">', html)
+                if en_route in ('/', '/about/', '/contact/'):
+                    self.assertEqual(schemas['Organization']['@id'], organization_id)
+                    self.assertEqual(schemas['Organization']['url'], origin + '/')
+                if len(en_parts) == 2 and en_parts[0] == 'services':
+                    service = schemas['Service']
+                    self.assertEqual(service['provider'], {'@id': organization_id})
+                    self.assertEqual(service['url'], canonical)
+                if len(en_parts) == 2 and en_parts[0] == 'news':
+                    article = schemas['Article']
+                    self.assertEqual(article['publisher'], {'@id': organization_id})
+                    self.assertEqual(article['url'], canonical)
+                    self.assertEqual(article['inLanguage'], 'zh-CN' if route.startswith('/zh/') else 'en-AU')
+                    self.assertTrue((output / article['image'].removeprefix(origin + '/')).is_file())
+                for schema_type in schemas.keys() & entity_counts.keys():
+                    entity_counts[schema_type] += 1
                 preview_html = (dist / page.relative_to(output)).read_text(encoding='utf-8')
                 self.assertIn('<meta name="robots" content="noindex,nofollow">', preview_html)
                 production_without_default = html.replace(
@@ -124,6 +141,7 @@ runpy.run_path('build.py', run_name='__main__')
                 preview_without_robots = preview_html.replace('<meta name="robots" content="noindex,nofollow">', '')
                 self.assertEqual(production_without_default, preview_without_robots)
             self.assertEqual(len(expected), 68)
+            self.assertEqual(entity_counts, {'Organization': 6, 'Service': 24, 'Article': 12})
             self.assertEqual(locations, sorted(expected))
             self.assertEqual(
                 (output / 'robots.txt').read_text(encoding='utf-8'),

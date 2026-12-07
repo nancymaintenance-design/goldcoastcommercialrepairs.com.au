@@ -20,8 +20,8 @@
         "zh": "让建筑正常运转的每处细节"
       },
       "deck": {
-        "en": "Doors that close, walls made good and a defect list brought into one workable plan.",
-        "zh": "把门五金、墙面吊顶和固定木作的缺陷，整理成一份可执行的维修计划。"
+        "en": "Door hardware, wall and ceiling repairs and fixed joinery, planned around access and checked at handover.",
+        "zh": "我们维修门窗五金、墙面吊顶及固定木作，按位置整理缺陷，再安排进场并核对完工。"
       },
       "lead": {
         "en": "We repair the everyday building defects that interrupt an otherwise busy property. A single damaged door and a list across several tenancies need different preparation. We identify each location, check the surrounding construction and agree the repair and finish before organising attendance.",
@@ -512,7 +512,8 @@
         "workingExample": {
           "en": "A dragging door and a damaged wall beside it can share a work area without sharing a cause. Keep the door’s closing check separate from the wall repair and agree when the route can reopen after each.",
           "zh": "门扇拖擦和旁边墙面破损可以在同一区域处理，但需要分别检查原因。单独记录门的关合检查与墙面修补，明确每道工序完成后通道何时能重新开放。"
-        }
+        },
+        "headingEn": "Building repairs"
       }
     },
     {
@@ -4405,7 +4406,7 @@
       },
       "deck": {
         "en": "Paving, concrete, external fixtures and drainage defects planned around vehicles and pedestrians.",
-        "zh": "结合车辆与行人，安排铺装、混凝土、室外设施和排水缺陷。"
+        "zh": "我们按车辆和行人的通行安排，分区修补铺装、混凝土及室外设施，并处理排水问题。"
       },
       "lead": {
         "en": "We assess the damaged surface and the way the area is used before selecting a repair. A few settled pavers, a broken wheel stop and recurring ponding need different scopes. We consider surface build-up, falls, drainage and access, then agree the stages and return-to-use conditions.",
@@ -5241,8 +5242,8 @@
         "zh": "住客空间，日常运营。"
       },
       "deck": {
-        "en": "We coordinate guest-room repairs, common-area maintenance and staged updates around room access and the facilities your property needs to keep available.",
-        "zh": "我们结合客房进出与设施开放安排，处理客房维修、公共区域维护和分阶段更新。"
+        "en": "We plan hotel and resort maintenance by room number and availability, keeping guest routes and terrace trading in mind.",
+        "zh": "我们按房号和房态分批安排客房维修，并结合住客动线和露台营业时段，安排公共区域维护。"
       },
       "lead": {
         "en": "A guest room, a busy lobby and a poolside terrace need different work plans. We separate the defect, the affected area and the conditions for returning it to use. Your manager receives a defined work list, agreed access arrangements and a record by room or shared area.",
@@ -5753,6 +5754,10 @@
           "en": "Schedule hardware adjustments in an agreed booking gap. Record drying time and release checks for finish repairs by room number.",
           "zh": "五金调整安排在约定的订房间隙，饰面修补按房号记录干燥及放房检查。"
         }
+      },
+      "seoTitle": {
+        "en": "Gold Coast hotel & resort maintenance",
+        "zh": "黄金海岸酒店与度假村维护"
       }
     },
     {
@@ -10672,8 +10677,18 @@
           ],
           "paragraphs": [
             {
-              "en": "Record rainfall and cleaning water separately. Check each source and outlet before defining cleaning, local adjustment or drainage inspection.",
-              "zh": "分开记录雨水与清洁用水，分别核对水源及出口，再确定清洁、局部调整或排水检查范围。"
+              "en": "Record rainfall and cleaning water separately. Check each source and outlet before defining cleaning, local adjustment or drainage inspection. If the outlet is clear and the fault is farther down the line, arrange a downstream drainage inspection.",
+              "zh": "分开记录雨水与清洁用水，分别核对水源及出口，再确定清洁、局部调整或排水检查范围。如果出水口畅通、问题在更下游的位置，则安排下游排水管检查。",
+              "inlineLink": {
+                "label": {
+                  "en": "downstream drainage inspection",
+                  "zh": "下游排水管检查"
+                },
+                "target": [
+                  "service",
+                  "plumbing-drainage-gas"
+                ]
+              }
             },
             {
               "en": "A floor that is slippery during service may have cleaning residue or tracked-in material. Water that returns to the same spot after rain points to the inlet, falls or paving base. Dry-weather wetting warrants a look at nearby irrigation and washdown use. We define the cleaning and runoff plan separately from resetting pavers, repairing a base or changing a drainage detail, then agree when tables and customers can return.",
@@ -11133,8 +11148,18 @@
               "zh": "Sika 防水资料按基层和应用区分系统。我们先核对既有系统、相邻接缝、准备要求与使用条件，再定义局部处理或较大更换。"
             },
             {
-              "en": "For plumbing or HVAC-related findings, relevant equipment details and maintenance records help define the task. We keep a routine maintenance action, a defective part and a building-finish repair as distinct items, even when they are coordinated in one visit.",
-              "zh": "水管或空调相关发现，结合设备资料与维护记录确认任务。常规维护、故障配件和建筑饰面恢复分别列项，即使安排在同次进场也保留清晰范围。"
+              "en": "For plumbing faults or HVAC-related findings, relevant equipment details and maintenance records help define the task. We keep a routine maintenance action, a defective part and a building-finish repair as distinct items, even when they are coordinated in one visit.",
+              "zh": "发现水管故障或空调异常时，结合设备资料与维护记录确认任务。常规维护、故障配件和建筑饰面恢复分别列项，即使安排在同次进场也保留清晰范围。",
+              "inlineLink": {
+                "label": {
+                  "en": "plumbing faults",
+                  "zh": "水管故障"
+                },
+                "target": [
+                  "service",
+                  "plumbing-drainage-gas"
+                ]
+              }
             }
           ]
         },
@@ -11659,7 +11684,11 @@
           "en": "A door closer that will not latch or a damaged wall panel. Note the exact location and how it affects use.",
           "zh": "闭门器不能闭合或墙板撞损。注明具体位置和对使用的影响。"
         },
-        "path": "/services/building-maintenance/"
+        "path": "/services/building-maintenance/",
+        "linkLabel": {
+          "en": "Building repairs",
+          "zh": "查看建筑维修"
+        }
       },
       {
         "title": {
@@ -11667,10 +11696,14 @@
           "zh": "多项缺陷清单"
         },
         "text": {
-          "en": "Combine defects across rooms or common areas. Give each item a number, photograph and approval contact.",
-          "zh": "汇总多个房间或公共区域的缺陷，逐项编号，附照片和审批联系人。"
+          "en": "Combine defects across rooms or common areas. Number each one and note the approval contact. Keep photos for follow-up.",
+          "zh": "汇总多个房间或公共区域的缺陷，逐项编号并注明审批联系人，照片留待后续沟通。"
         },
-        "path": "/sectors/apartments-body-corporate/"
+        "path": "/sectors/apartments-body-corporate/",
+        "linkLabel": {
+          "en": "Common-area repairs",
+          "zh": "查看公共区域维修"
+        }
       },
       {
         "title": {
@@ -11681,7 +11714,11 @@
           "en": "Group access to gutters, outlets and recurring trouble spots into an agreed visit and record what needs follow-up.",
           "zh": "把天沟、出水口和反复出现问题的点位纳入约定检修，记录后续观察项。"
         },
-        "path": "/services/roofing-waterproofing/"
+        "path": "/services/roofing-waterproofing/",
+        "linkLabel": {
+          "en": "Roof & gutters",
+          "zh": "屋面与天沟维护"
+        }
       },
       {
         "title": {
@@ -11692,7 +11729,11 @@
           "en": "Break a tenancy reinstatement or occupied-area update into areas, trades and handover windows.",
           "zh": "把退租恢复或在用区域更新按区域、工种和交还窗口分段。"
         },
-        "path": "/services/fit-outs-make-good/"
+        "path": "/services/fit-outs-make-good/",
+        "linkLabel": {
+          "en": "Fit-outs & make-good",
+          "zh": "查看装修与退租恢复"
+        }
       }
     ],
     "coastalIssues": [

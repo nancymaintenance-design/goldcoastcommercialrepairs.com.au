@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 import os
 from src.inner_pages_v4 import KINDS, load_catalog, render_detail
+from src.responsive_assets import image_source, responsive_attributes
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -16,6 +17,7 @@ INNER_SCRIPT = 'gc-inner-v4.js'
 INNER_VERSIONS = {name: sha256((DIST / name).read_bytes()).hexdigest()[:10] for name in (INNER_STYLE, INNER_SCRIPT, 'app.js')}
 DATA = json.loads((ROOT / 'src/content.json').read_text(encoding="utf-8"))
 ORIGIN = 'https://www.goldcoastcommercialrepairs.com.au'
+ORGANIZATION_ID = f'{ORIGIN}/#organization'
 PRODUCTION = False
 CANONICAL_URLS = []
 
@@ -24,7 +26,11 @@ def tr(en, zh, lang): return en if lang == 'en' else zh
 def val(item, key, lang): return item[key][lang]
 def url(path, lang): return ('/zh' if lang == 'zh' else '') + ('/' if path == '/' else path)
 def img(name, alt, cls='', eager=False):
-    return f'<img src="/assets/{name}" alt="{e(alt)}" class="{cls}" loading="{"eager" if eager else "lazy"}" decoding="async"'+(' fetchpriority="high"' if eager else '')+'>'
+    sizes = '(max-width: 760px) 1344px, max(106vw, 1240px)' if eager else 'auto, (max-width: 760px) 100vw, 50vw'
+    responsive = responsive_attributes(name, lambda file: f'/assets/{file}', sizes)
+    priority = ' fetchpriority="high"' if eager else ''
+    return (f'<img src="/assets/{image_source(name)}" alt="{e(alt)}" class="{cls}"{responsive} '
+            f'loading="{"eager" if eager else "lazy"}" decoding="async"{priority}>')
 def a(path, text, lang, cls=''):
     return f'<a href="{url(path,lang)}" class="{cls}">{text}</a>'
 def button_link(path, text, lang, secondary=False):
@@ -57,6 +63,11 @@ def footer(lang):
     from src.footer_v3 import render_footer
     return render_footer(lang, tr, url, NAV)
 
+def json_ld(schema):
+    payload = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
 def breadcrumbs(path, lang, title):
     if path == '/':
         return '', ''
@@ -83,22 +94,42 @@ def breadcrumbs(path, lang, title):
             for index, (route, label) in enumerate(trail, 1)
         ],
     }
-    payload = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
-    return nav, f'<script type="application/ld+json">{payload}</script>'
+    return nav, json_ld(schema)
 
 
-def page(path, lang, title, desc, body, cls='', *, inner=False, share_image='coast-hero.webp'):
+def page_entity(path, canonical, lang, title, desc, image):
+    fields = {'@context': 'https://schema.org', 'url': canonical}
+    if path in ('/', '/about/', '/contact/'):
+        return json_ld({**fields, '@type': 'Organization', '@id': ORGANIZATION_ID,
+                        'name': 'Ellis Services Group', 'url': ORIGIN + '/',
+                        'telephone': '+61450666876'})
+    if path.startswith('/services/') and path != '/services/':
+        return json_ld({**fields, '@type': 'Service', '@id': canonical + '#service',
+                        'name': title, 'serviceType': title, 'description': desc,
+                        'provider': {'@id': ORGANIZATION_ID}, 'areaServed': {'@type': 'City', 'name': 'Gold Coast'}})
+    if path.startswith('/news/') and path != '/news/':
+        return json_ld({**fields, '@type': 'Article', '@id': canonical + '#article',
+                        'headline': title, 'description': desc, 'inLanguage': tr('en-AU', 'zh-CN', lang),
+                        'image': f'{ORIGIN}/assets/{image}', 'publisher': {'@id': ORGANIZATION_ID},
+                        'mainEntityOfPage': {'@id': canonical}})
+    return ''
+
+
+def page(path, lang, title, desc, body, cls='', *, inner=False, share_image='coast-hero.webp', seo_title=None):
     relpath=('zh/' if lang=='zh' else '')+(path.strip('/')+'/' if path!='/' else '')
     dest=OUT/relpath/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True)
     canonical=ORIGIN+url(path,lang)
+    page_title = seo_title or title
     crumb_nav, crumb_schema = breadcrumbs(path, lang, title)
+    share_image = image_source(share_image)
+    entity = page_entity(path, canonical, lang, title, desc, share_image)
     CANONICAL_URLS.append(canonical)
     robots_meta = '' if PRODUCTION else '<meta name="robots" content="noindex,nofollow">'
     default_alternate = f'<link rel="alternate" hreflang="x-default" href="{ORIGIN+url(path,"en")}">' if PRODUCTION else ''
     inner_css = f'<link rel="stylesheet" href="/{INNER_STYLE}?v={INNER_VERSIONS[INNER_STYLE]}">' if inner else ''
     inner_js = f'<script defer src="/{INNER_SCRIPT}?v={INNER_VERSIONS[INNER_SCRIPT]}"></script>' if inner else ''
-    doc=f'''<!doctype html><html lang="{tr('en-AU','zh-CN',lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FF642D"><title>{e(title)} | Ellis Gold Coast</title><meta name="description" content="{e(desc)}">{robots_meta}<link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en-AU" href="{ORIGIN+url(path,'en')}"><link rel="alternate" hreflang="zh-CN" href="{ORIGIN+url(path,'zh')}">{default_alternate}<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{ORIGIN}/assets/{e(share_image)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/surf-font.css"><link rel="stylesheet" href="/chinese-font.css"><link rel="stylesheet" href="/maximal.css"><link rel="stylesheet" href="/interiors.css">{inner_css}<link rel="stylesheet" href="/footer.css"><script defer src="/app.js?v={INNER_VERSIONS['app.js']}"></script><script defer src="/motion.js"></script>{inner_js}{crumb_schema}</head><body class="{cls} maximal"><div class="scroll-progress" aria-hidden="true"></div><div class="cursor-orb" aria-hidden="true"></div>{header(path,lang)}<main id="main">{crumb_nav}{body}</main>{footer(lang)}</body></html>'''
+    doc=f'''<!doctype html><html lang="{tr('en-AU','zh-CN',lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FF642D"><title>{e(page_title)} | Ellis Gold Coast</title><meta name="description" content="{e(desc)}">{robots_meta}<link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en-AU" href="{ORIGIN+url(path,'en')}"><link rel="alternate" hreflang="zh-CN" href="{ORIGIN+url(path,'zh')}">{default_alternate}<meta property="og:title" content="{e(page_title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{ORIGIN}/assets/{e(share_image)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/surf-font.css"><link rel="stylesheet" href="/chinese-font.css"><link rel="stylesheet" href="/maximal.css"><link rel="stylesheet" href="/interiors.css">{inner_css}<link rel="stylesheet" href="/footer.css"><script defer src="/app.js?v={INNER_VERSIONS['app.js']}"></script><script defer src="/motion.js"></script>{inner_js}{crumb_schema}{entity}</head><body class="{cls} maximal"><div class="scroll-progress" aria-hidden="true"></div><div class="cursor-orb" aria-hidden="true"></div>{header(path,lang)}<main id="main">{crumb_nav}{body}</main>{footer(lang)}</body></html>'''
     dest.write_text(doc, encoding="utf-8", newline="\n")
 
 def section_heading(kicker, title, text='', link=None, lang='en'):
@@ -133,7 +164,7 @@ def article_card(x,lang,i):
     return f'''<article class="news-card" data-tilt data-filter-item data-tags="{e(x['tag'])}"><a href="{url('/news/'+x['slug']+'/',lang)}"><div class="news-photo">{img(pic,val(x,'title',lang)+' — '+tr('site photograph','场景配图',lang))}<span class="tag">{e(val(x,'category',lang))}</span></div><div class="news-copy"><h3>{e(val(x,'title',lang))}</h3><p>{e(val(x,'summary',lang))}</p><span class="text-link">{tr('Read the story','阅读全文',lang)}</span></div></a></article>'''
 
 def process(lang):
-    steps=[('Tell us what needs attention','说明维护事项','Send the property type, location, issue and useful photos.','提供物业类型、位置、问题描述及现场照片。'),('Agree the scope','确认范围与报价','We confirm the work, materials, access and quotation.','我们核对处理范围、材料、进场条件与报价。'),('Coordinate the visit','协调进场施工','We arrange the work around agreed operating and access times.','我们按确认的营业安排与通行时段组织施工。'),('Close out the work','核对完工交付','We record completed work and any items requiring follow-up.','我们整理完工记录，并说明需要后续跟进的项目。')]
+    steps=[('Tell us what needs attention','说明维护事项','Tell us the property type, fault location and access window. We can discuss photos afterwards.','先说明物业类型、故障位置和可进场时段，照片留待后续沟通。'),('Agree the scope','确认范围与报价','We confirm the work, materials, access and quotation.','我们核对处理范围、材料、进场条件与报价。'),('Coordinate the visit','协调进场施工','We arrange the work around agreed operating and access times.','我们按确认的营业安排与通行时段组织施工。'),('Close out the work','核对完工交付','We record completed work and any items requiring follow-up.','我们整理完工记录，并说明需要后续跟进的项目。')]
     return '<ol class="process-list">'+''.join(f'<li data-reveal><span class="step-num">{i+1:02d}</span><h3>{tr(s[0],s[1],lang)}</h3><p>{tr(s[2],s[3],lang)}</p></li>' for i,s in enumerate(steps))+'</ol>'
 
 def home(lang):
@@ -165,7 +196,8 @@ def inner_detail(kind, x, lang):
         contact_href=url(contact_path, lang), preview=False,
     )
     page(inner_link(kind, slug, 'en'), lang, val(record, 'title', lang),
-         val(record, 'metaDescription', lang), body, 'gc-v4-route', inner=True, share_image=record['editorial']['cover'])
+         val(record, 'metaDescription', lang), body, 'gc-v4-route', inner=True, share_image=record['editorial']['cover'],
+         seo_title=record.get('seoTitle', {}).get(lang))
 
 
 def service_detail(x, lang):
@@ -205,15 +237,15 @@ def contact_page(lang):
     sector_options=''.join(f'<option value="{x["slug"]}">{e(val(x,"title",lang))}</option>' for x in DATA['sectors'])
     articles = ''.join(f'<option value="{e(x["slug"])}">{e(val(x,"title",lang))}</option>' for x in DATA['articles'])
     topic_markup = f'<div class="field-full" data-enquiry-article hidden><label for="article">{tr("Related guide", "相关指南", lang)}</label><select id="article" name="article"><option value="">{tr("No guide selected", "未选择指南", lang)}</option>{articles}</select></div>'
-    body=f'''<section class="contact-section wrap"><div class="contact-copy"><p class="eyebrow">{tr('GOLD COAST / LET’S TALK PROPERTY','黄金海岸 / 联系我们',lang)}</p><h1>{tr('Tell us what<br>needs a little<br><em>attention.</em>','说说你的物业，<br>有哪些需要<br><em>处理的问题。</em>',lang)}</h1><p class="intro-lead">{tr('Start with the property, the problem and the timing. We can build the scope from there.','从物业类型、具体问题和期望时间开始，梳理这次需要处理的工作。',lang)}</p><section class="contact-details" aria-labelledby="contact-details-title">
+    body=f'''<section class="contact-section wrap"><div class="contact-copy"><p class="eyebrow">{tr('GOLD COAST / LET’S TALK PROPERTY','黄金海岸 / 联系我们',lang)}</p><h1>{tr('Plan your<br>commercial<br><em>repairs.</em>','安排您的<br>商业物业<br><em>维修与维护。</em>',lang)}</h1><p class="intro-lead">{tr('Tell us the fault, its location and when we can access your property.','告诉我们具体故障、所在位置和可进场时段。',lang)}</p><section class="contact-details" aria-labelledby="contact-details-title">
       <h2 id="contact-details-title">{tr('Contact details','联系方式',lang)}</h2>
       <address><dl>
         <div><dt>{tr('Address','地址',lang)}</dt><dd>1 Eagle Street Brisbane City QLD 4000</dd></div>
         <div><dt>{tr('Phone','电话',lang)}</dt><dd>Ellis <a href="tel:+61450666876">0450 666 876</a></dd></div>
         <div><dt>{tr('Email','邮箱',lang)}</dt><dd><a href="mailto:melbournecommercialrepairs.au@outlook.com">melbournecommercialrepairs.au@outlook.com</a></dd></div>
       </dl></address>
-    </section><div class="contact-note"><h2>{tr('Useful details to include','可以一起提供的信息',lang)}</h2><ul><li>{tr('Property type and Gold Coast suburb','物业类型与黄金海岸所在区域',lang)}</li><li>{tr('Room, level or defect number, what changed, and when it happens','房号、楼层或缺陷编号，以及具体变化和发生时间',lang)}</li><li>{tr('Access hours, site contact, keys, approvals or any outage limits','可进场时段、现场联系人、钥匙、审批或停用限制',lang)}</li><li>{tr('Keep overview and close-up photos with your records for later discussion','保留现场全景和近照，便于后续沟通',lang)}</li></ul></div><div class="contact-photo">{img('coast-hero.webp',tr('Gold Coast waterfront','海岸场景设计配图',lang))}</div></div>
-    <div class="form-panel"><form id="enquiry-form" method="post" action="/api/enquiry"><div hidden><label for="enquiry-website">Website</label><input id="enquiry-website" name="website" tabindex="-1" autocomplete="off"></div><p class="eyebrow">{tr('YOUR PROPERTY DETAILS','项目需求',lang)}</p><h2>{tr('Let’s make a plan.','把维护安排起来。',lang)}</h2><div class="form-grid"><div><label for="name">{tr('Your name','姓名',lang)} <span>*</span></label><input id="name" name="name" autocomplete="name" required maxlength="100"></div><div><label for="email">{tr('Email address','邮箱',lang)} <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div><div><label for="suburb">{tr('Property suburb','物业所在区域',lang)} <span>*</span></label><input id="suburb" name="suburb" autocomplete="address-level2" required maxlength="100" placeholder="{tr('e.g. Broadbeach','例如 Broadbeach',lang)}"></div><div><label for="property">{tr('Property type','物业类型',lang)} <span>*</span></label><select id="property" name="property" required><option value="">{tr('Select a property type','选择物业类型',lang)}</option>{sector_options}</select></div><div class="field-full"><label for="service">{tr('What kind of work?','需要哪类工作？',lang)}</label><select id="service" name="service"><option value="">{tr('Select a service (optional)','选择服务项目（选填）',lang)}</option>{service_options}</select></div>{topic_markup}<div class="field-full"><label for="access-window">{tr('Preferred access window (optional)','期望的进场时段（选填）',lang)}</label><input id="access-window" name="access-window" maxlength="200" placeholder="{tr('e.g. Weekdays before opening','例如工作日营业前',lang)}"></div><div class="field-full"><label for="message">{tr('Tell us about the issue','描述需要处理的问题',lang)} <span>*</span></label><textarea id="message" name="message" required rows="5" maxlength="6000" placeholder="{tr('What needs attention? When can the property be accessed?','具体哪些部位需要处理？什么时间方便进场？',lang)}"></textarea></div></div><button class="button" type="submit">{tr('View work summary','查看需求清单',lang)}</button></form><section id="enquiry-result" hidden tabindex="-1"><p class="eyebrow">{tr('PROPERTY WORK SUMMARY','物业需求清单',lang)}</p><h2>{tr('Your work summary','已整理的维修需求',lang)}</h2><p role="status" data-enquiry-status hidden></p><pre id="enquiry-summary"></pre><p role="status" data-enquiry-send-status hidden></p><div class="button-row"><button type="button" id="send-enquiry" class="button">{tr('Send enquiry','发送需求',lang)}</button><button type="button" id="download-enquiry" class="button">{tr('Download summary','下载清单',lang)}</button><button type="button" id="copy-enquiry" class="button button-outline">{tr('Copy details','复制内容',lang)}</button><button type="button" id="edit-enquiry" class="text-button">{tr('Edit details','修改需求',lang)}</button></div></section></div></section>'''
+    </section><div class="contact-note"><h2>{tr('Useful details to include','可以一起提供的信息',lang)}</h2><ul><li>{tr('Property type and Gold Coast suburb','物业类型与黄金海岸所在区域',lang)}</li><li>{tr('Room, level or defect number, what changed, and when it happens','房号、楼层或缺陷编号，以及具体变化和发生时间',lang)}</li><li>{tr('Access hours, site contact, keys, approvals or any outage limits','可进场时段、现场联系人、钥匙、审批或停用限制',lang)}</li><li>{tr('Keep your overview and close-up photos so we can discuss them after you send the enquiry.','本表先提交故障、位置和进场时段，现场全景和近照留待后续沟通',lang)}</li></ul></div><div class="contact-photo">{img('coast-hero.webp',tr('Gold Coast waterfront','海岸场景设计配图',lang))}</div></div>
+    <div class="form-panel"><noscript><div class="form-note"><h2>{tr('Arrange maintenance by phone or email','通过电话或邮件安排维护',lang)}</h2><p>{tr('Call or email Ellis with the fault, location and preferred access window. We can discuss photos afterwards.','请通过电话或邮件告知 Ellis 故障、位置和可进场时段，照片留待后续沟通。',lang)}</p><p><a class="text-link" href="tel:+61450666876">{tr('Call Ellis','致电 Ellis',lang)} 0450 666 876</a></p><p><a class="text-link" href="mailto:melbournecommercialrepairs.au@outlook.com">{tr('Email Ellis','给 Ellis 发邮件',lang)}</a></p></div></noscript><form id="enquiry-form" method="post" action="/api/enquiry" hidden><div hidden><label for="enquiry-website">Website</label><input id="enquiry-website" name="website" tabindex="-1" autocomplete="off"></div><p class="eyebrow">{tr('YOUR PROPERTY DETAILS','项目需求',lang)}</p><h2>{tr('Let’s make a plan.','把维护安排起来。',lang)}</h2><div class="form-grid"><div><label for="name">{tr('Your name','姓名',lang)} <span>*</span></label><input id="name" name="name" autocomplete="name" required maxlength="100"></div><div><label for="email">{tr('Email address','邮箱',lang)} <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div><div><label for="suburb">{tr('Property suburb','物业所在区域',lang)} <span>*</span></label><input id="suburb" name="suburb" autocomplete="address-level2" required maxlength="100" placeholder="{tr('e.g. Broadbeach','例如 Broadbeach',lang)}"></div><div><label for="property">{tr('Property type','物业类型',lang)} <span>*</span></label><select id="property" name="property" required><option value="">{tr('Select a property type','选择物业类型',lang)}</option>{sector_options}</select></div><div class="field-full"><label for="service">{tr('What kind of work?','需要哪类工作？',lang)}</label><select id="service" name="service"><option value="">{tr('Select a service (optional)','选择服务项目（选填）',lang)}</option>{service_options}</select></div>{topic_markup}<div class="field-full"><label for="access-window">{tr('Preferred access window (optional)','期望的进场时段（选填）',lang)}</label><input id="access-window" name="access-window" maxlength="200" placeholder="{tr('e.g. Weekdays before opening','例如工作日营业前',lang)}"></div><div class="field-full"><label for="message">{tr('Tell us about the issue','描述需要处理的问题',lang)} <span>*</span></label><textarea id="message" name="message" required rows="5" maxlength="6000" placeholder="{tr('What needs attention? When can the property be accessed?','具体哪些部位需要处理？什么时间方便进场？',lang)}"></textarea></div></div><button class="button" type="submit">{tr('View work summary','查看需求清单',lang)}</button></form><section id="enquiry-result" hidden tabindex="-1"><p class="eyebrow">{tr('PROPERTY WORK SUMMARY','物业需求清单',lang)}</p><h2>{tr('Your work summary','已整理的维修需求',lang)}</h2><p role="status" data-enquiry-status hidden></p><pre id="enquiry-summary"></pre><p role="status" data-enquiry-send-status hidden></p><div class="button-row"><button type="button" id="send-enquiry" class="button">{tr('Send enquiry','发送需求',lang)}</button><button type="button" id="download-enquiry" class="button">{tr('Download summary','下载清单',lang)}</button><button type="button" id="copy-enquiry" class="button button-outline">{tr('Copy details','复制内容',lang)}</button><button type="button" id="edit-enquiry" class="text-button">{tr('Edit details','修改需求',lang)}</button></div></section></div></section>'''
     page('/contact/',lang,tr('Contact · Plan commercial maintenance','联系我们 · 安排商业物业维护',lang),tr('Prepare a maintenance enquiry for your Gold Coast commercial property.','整理黄金海岸商业物业维修与维护需求。',lang),body,'page-contact')
 
 def credits(lang):

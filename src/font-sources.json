@@ -116,5 +116,14 @@
     "size_bytes": 8176,
     "subset_character_count": 23,
     "subset_characters": "凹壁尤巡拉搭晴杆槽洼滑珠皮盘端罩触谷软逢释错闷"
+  },
+  {
+    "family": "Noto Sans SC",
+    "filename": "noto-sans-sc-ui.woff2",
+    "source_file": "dist/assets/noto-sans-sc-subset-400-800.woff2",
+    "license": "SIL Open Font License 1.1",
+    "license_file": "dist/assets/noto-sans-sc-OFL.txt",
+    "size_bytes": 15448,
+    "subset": "Source glyphs below U+3000 and U+4E2D for the English navigation and UI symbols"
   }
 ]

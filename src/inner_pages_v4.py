@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import json
+from src.responsive_assets import image_source, responsive_attributes
 
 KINDS = {'service': 'services', 'sector': 'sectors', 'article': 'news'}
 
@@ -55,12 +56,22 @@ def image_dimensions(name):
     return (1672, 941)
 
 
-def render_section(section, lang, contextual_links="", media="", context="", *, heading="h2"):
+def render_section(section, lang, contextual_links="", media="", context="", *, heading="h2", link=production_link):
     layout = section.get('layout', 'prose')
     if layout not in {'rows', 'split', 'steps', 'table', 'list', 'prose'}:
         raise ValueError('Unknown section layout: ' + layout)
     intro = f'<p class="gc-section-intro">{e(t(section["intro"], lang))}</p>' if section.get('intro') else ''
-    paragraphs = ''.join(f'<p>{e(t(p, lang))}</p>' for p in section.get('paragraphs', []))
+    paragraphs = []
+    for paragraph in section.get('paragraphs', []):
+        text = e(t(paragraph, lang))
+        if isinstance(paragraph, dict) and (inline := paragraph.get('inlineLink')):
+            label = e(t(inline['label'], lang))
+            if not label or label not in text:
+                raise ValueError(f'Missing inline link text in {section["id"]} ({lang})')
+            href = e(link(*inline['target'], lang))
+            text = text.replace(label, f'<a class="gc-inline-link" href="{href}">{label}</a>', 1)
+        paragraphs.append(f'<p>{text}</p>')
+    paragraphs = ''.join(paragraphs)
     items = section.get('items', [])
     if items:
         item_markup = ''.join(
@@ -162,7 +173,9 @@ def picture(name, asset, alt, *, cls='', eager=False):
     width, height = image_dimensions(name)
     loading = 'eager' if eager else 'lazy'
     priority = ' fetchpriority="high"' if eager else ''
-    return (f'<img class="{e(cls)}" src="{e(asset(name))}" alt="{e(alt)}" width="{width}" height="{height}" '
+    sizes = '(max-width: 760px) 100vw, max(63vw, 1150px)' if eager else 'auto, (max-width: 760px) 100vw, 60vw'
+    dimensions = responsive_attributes(name, asset, sizes) or f' width="{width}" height="{height}"'
+    return (f'<img class="{e(cls)}" src="{e(asset(image_source(name)))}" alt="{e(alt)}"{dimensions} '
             f'loading="{loading}" decoding="async"{priority}>')
 
 
@@ -190,7 +203,7 @@ def scene_markup(photo, lang, asset, class_name=''):
 def render_hero(page, lang, asset, contact_href, order):
     kind = page['kind']
     editorial = page['editorial']
-    title = t(page['title'], lang)
+    title = editorial.get('headingEn', t(page['title'], lang)) if lang == 'en' else t(page['title'], lang)
     labels = {
         'service': ('Services', '服务内容', 'View the scope', '查看维修范围', '#work'),
         'sector': ('Property care', '商业物业维护', 'Prepare a property brief', '整理物业需求', contact_href),
@@ -327,7 +340,7 @@ def render_detail(page, lang, catalog, link=None, asset=None, contact_href=None,
     def chapter(section, extra_links=(), **kwargs):
         targets = list(extra_links) + section.get('links', [])
         links = editorial_links(targets, lang, catalog, link)
-        return render_section(section, lang, links, **kwargs)
+        return render_section(section, lang, links, link=link, **kwargs)
 
     if kind == 'article':
         article_order = prose[:2] + comparisons + prose[2:]

@@ -6,15 +6,15 @@
   --gc-progress: 0%;
   color: var(--gc-ink);
   background: var(--gc-paper);
-  font: 17px/1.58 "DM Sans", "Noto Sans SC", sans-serif;
+  font: 17px/1.58 "DM Sans", var(--gc-chinese-font), sans-serif;
   overflow-wrap: anywhere;
 }
 .gc-v4 *, .gc-v4 *::before, .gc-v4 *::after { box-sizing: border-box; }
 .gc-v4 .gc-wrap { width: min(1320px, calc(100% - 96px)); margin-inline: auto; }
 .gc-v4 [id] { scroll-margin-top: max(0px, calc(var(--gc-anchor-offset) - var(--gc-host-scroll-padding, 105px))); }
 .gc-v4 :is(h1,h2,h3,p,figure) { margin: 0; }
-.gc-v4 :is(h1,h2) { font: 400 clamp(30px, 4.05vw, 64px)/1.06 "Surf Display", "Noto Sans SC", sans-serif; letter-spacing: -.035em; text-wrap: balance; }
-.gc-v4 h3 { font: 800 clamp(19px, 1.8vw, 27px)/1.16 "DM Sans", "Noto Sans SC", sans-serif; }
+.gc-v4 :is(h1,h2) { font: 400 clamp(30px, 4.05vw, 64px)/1.06 "Surf Display", var(--gc-chinese-font), sans-serif; letter-spacing: -.035em; text-wrap: balance; }
+.gc-v4 h3 { font: 800 clamp(19px, 1.8vw, 27px)/1.16 "DM Sans", var(--gc-chinese-font), sans-serif; }
 html[lang="zh-CN"] .gc-v4 :is(h1,h2,h3) { font-family: "Noto Sans SC", sans-serif; font-weight: 900; letter-spacing: -.04em; line-height: 1.12; }
 .gc-v4 .gc-kicker { font-size: .78rem; font-weight: 850; letter-spacing: .065em; text-transform: uppercase; }
 .gc-v4 a { color: inherit; }
@@ -123,8 +123,9 @@ html[lang="zh-CN"] .gc-v4 :is(h1,h2,h3) { font-family: "Noto Sans SC", sans-seri
 .gc-v4 .gc-item-heading { display: flex; gap: 8px; align-items: baseline; }
 .gc-v4 .gc-step-num { color: #a93212; font-weight: 900; }
 .gc-v4 .gc-context-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 13px; }
-.gc-v4 .gc-context-links a { font-weight: 800; font-size: .9rem; text-underline-offset: .24em; }
-.gc-v4 .gc-context-links a:hover { text-decoration-thickness: 2px; }
+.gc-v4 :is(.gc-context-links a, .gc-inline-link) { font-weight: 800; font-size: .9rem; text-underline-offset: .24em; }
+.gc-v4 .gc-inline-link { text-decoration: underline; }
+.gc-v4 :is(.gc-context-links a, .gc-inline-link):hover { text-decoration-thickness: 2px; }
 
 .gc-v4 .gc-compare { padding-block: clamp(22px,3.4vw,50px); }
 .gc-v4 .gc-compare .gc-section { padding: 0; }

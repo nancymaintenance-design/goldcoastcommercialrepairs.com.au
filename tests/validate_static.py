@@ -26,6 +26,8 @@ class Page(HTMLParser):
         if tag == 'script' and a.get('type') != 'application/ld+json': self.scripts.append(a)
         for k in ['href','src']:
             if a.get(k): self.refs.append(a[k])
+        if a.get('srcset'):
+            self.refs.extend(candidate.strip().split()[0] for candidate in a['srcset'].split(','))
     def handle_endtag(self, tag):
         if tag == 'nav': self.in_nav = False
 

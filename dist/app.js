@@ -202,6 +202,7 @@
 
     const field = name => form.elements.namedItem(name);
     const value = name => String(field(name)?.value || '').trim();
+    const businessFields = ['service', 'property', 'article'];
     const selectedText = name => {
       const element = field(name);
       return element instanceof HTMLSelectElement
@@ -236,7 +237,7 @@
       }
     };
     const requested = new URLSearchParams(window.location.search);
-    for (const name of ['service', 'property', 'article']) {
+    for (const name of businessFields) {
       const select = field(name);
       const requestedValue = requested.get(name);
       if (select instanceof HTMLSelectElement && requestedValue
@@ -244,6 +245,23 @@
         select.value = requestedValue;
         if (name === 'article') select.closest('[data-enquiry-article]').hidden = false;
       }
+    }
+    const languageLink = document.querySelector('.lang-switch');
+    if (languageLink) {
+      const target = new URL(languageLink.getAttribute('href'), window.location.origin);
+      const updateLanguageLink = () => {
+        const params = new URLSearchParams();
+        for (const name of businessFields) {
+          const select = field(name);
+          if (select instanceof HTMLSelectElement && select.selectedOptions[0]?.value) {
+            params.set(name, select.selectedOptions[0].value);
+          }
+        }
+        target.search = params.toString();
+        languageLink.setAttribute('href', target.pathname + target.search);
+      };
+      updateLanguageLink();
+      form.addEventListener('change', updateLanguageLink);
     }
 
     form.addEventListener('submit', event => {
@@ -316,7 +334,7 @@
           signal: AbortSignal.timeout(15000)
         });
         const data = await response.json();
-        if (!response.ok || data.accepted !== true) throw new Error('Enquiry not accepted');
+        if (response.status !== 202 || data.accepted !== true) throw new Error('Enquiry not accepted');
         sentId = requestId;
         updateSendStatus(t('Enquiry submitted.', '需求已提交。'));
       } catch {
@@ -381,6 +399,7 @@
       firstField?.focus({ preventScroll: true });
       form.scrollIntoView({ behavior: scrollBehaviour(), block: 'start' });
     });
+    form.hidden = false;
   }
 
   if (document.readyState === 'loading') {

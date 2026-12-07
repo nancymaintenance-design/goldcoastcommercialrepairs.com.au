@@ -6,6 +6,29 @@
   src: url('/assets/noto-sans-sc-subset-400-800.woff2') format('woff2');
 }
 
+/* Same glyphs and metrics for Latin UI symbols and the shared language switch. */
+@font-face {
+  font-family: 'Noto Sans SC UI';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/noto-sans-sc-ui.woff2') format('woff2');
+  unicode-range: U+0-2FFF, U+4E2D;
+}
+
+/* Preserve CJK input on English pages without fetching the larger font for missing UI symbols. */
+@font-face {
+  font-family: 'Noto Sans SC UI';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/noto-sans-sc-subset-400-800.woff2') format('woff2');
+  unicode-range: U+3000-4E2C, U+4E2E-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+:root { --gc-chinese-font: 'Noto Sans SC'; }
+html[lang="en-AU"] { --gc-chinese-font: 'Noto Sans SC UI'; }
+
 /* V4 glyph additions */
 @font-face {
   font-family: "Noto Sans SC";

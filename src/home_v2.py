@@ -12,7 +12,7 @@ def render(lang, data, tr, e, val, url, img, a, button_link, service_row, sector
     featured_faqs = [faq_by_id[id] for id in data['home']['featuredFaqs']]
     work_modes = ''.join(
         f'<li><h3>{e(val(item,"title",lang))}</h3><p>{e(val(item,"text",lang))}</p>'
-        f'{a(item["path"],t("Explore the work","查看相关工作"),lang,"text-link")}</li>'
+        f'{a(item["path"],e(val(item,"linkLabel",lang)),lang,"text-link")}</li>'
         for item in data['home']['workModes']
     )
     sectors = ''.join(sector_card(x,lang,i) for i,x in enumerate(data['sectors']))
