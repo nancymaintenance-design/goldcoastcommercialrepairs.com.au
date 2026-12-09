@@ -36,7 +36,7 @@ def a(path, text, lang, cls=''):
 def button_link(path, text, lang, secondary=False):
     return a(path,e(text),lang,'button'+(' button-outline' if secondary else '')).replace('<a ', '<a data-magnetic ', 1)
 
-NAV = [('/', 'Home', '首页'),('/services/','Services','服务内容'),('/sectors/','Property types','商业类型'),('/news/','News','新闻'),('/faq/','FAQ','FAQ'),('/about/','About us','关于我们'),('/contact/','Contact','联系我们')]
+NAV = [('/', 'Home', '首页'),('/services/','Services','服务内容'),('/sectors/','Property types','商业类型'),('/news/','Repair Guides','维修指南'),('/faq/','FAQ','FAQ'),('/about/','About us','关于我们'),('/contact/','Contact','联系我们')]
 SERVICE_GROUPS = {
     'building-maintenance':'buildings','roofing-waterproofing':'buildings',
     'electrical-lighting':'systems','plumbing-drainage-gas':'systems','hvac-building-systems':'systems','fire-security-access':'systems',
