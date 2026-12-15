@@ -346,8 +346,8 @@
             "zh": "门扇卡住一定要更换整扇门吗？"
           },
           "a": {
-            "en": "Check alignment, hinges, fixings, latch and closer to distinguish hardware adjustment from work to a damaged leaf or frame.",
-            "zh": "检查对位、铰链、固定点、锁舌与闭门器，区分五金调整与门体、门框维修。"
+            "en": "Not necessarily. We check alignment, hinges, fixings, the latch and the closer to see whether the hardware needs adjustment or the door leaf or frame needs repair.",
+            "zh": "不一定。我们先检查门扇对位、铰链、固定点、锁舌和闭门器，判断是调整五金，还是维修门扇或门框。"
           }
         },
         {
@@ -356,8 +356,8 @@
             "zh": "多项小维修可以合并报价吗？"
           },
           "a": {
-            "en": "Yes. A numbered list with locations and photos helps us confirm quantities and materials. We group practical tasks and identify anything needing separate access, parts or a later finish stage.",
-            "zh": "可以。带位置、编号和照片的清单有助于确认数量及材料。我们合并可一起进行的工作，列明需要单独进场、订件或后续饰面处理的项目。"
+            "en": "Yes. A list with locations and item numbers helps us check quantities and materials. Photos are useful if you have them. We group jobs that can be done together and flag any that need separate access, parts or a later visit for the finishes.",
+            "zh": "可以。清单标注位置和编号，有助于我们核对数量和材料。如有照片也可以留作参考。我们会合并能一起做的小维修，并列出需另行进场、订件或后续修复饰面的项目。"
           }
         },
         {
@@ -366,8 +366,8 @@
             "zh": "墙面起泡或吊顶有水渍，可以直接修补吗？"
           },
           "a": {
-            "en": "We identify the moisture source and check the backing first. Sound, dry backing may take a patch. Soft board, swollen joinery or failed fixings change the repair scope and can require a separate finishing visit.",
-            "zh": "我们先明确水源并检查基层。干燥牢固的基层可局部修补；板材变软、木作膨胀或固定点损坏时，要另定维修范围，饰面施工也可能需要另约进场。"
+            "en": "We check the moisture source and backing before patching. Sound, dry backing may take a patch. Soft board, swollen joinery or failed fixings change the repair scope and can require a separate finishing visit.",
+            "zh": "要先查明水源并检查基层。基层干燥牢固时可局部修补。板材变软、木作膨胀或固定点损坏时，要重新确定维修范围，饰面也可能需要另约时间施工。"
           }
         }
       ],
@@ -537,7 +537,7 @@
       },
       "deck": {
         "en": "Commercial roofs, gutters and waterproofing details assessed as parts of the same building.",
-        "zh": "把商业屋面、天沟和防水节点放在同一建筑水路中核对。"
+        "zh": "我们沿着雨水流动的路径，检查商业屋面、天沟和防水节点。"
       },
       "lead": {
         "en": "We investigate the reported leak before selecting a repair. The visible stain, the roof above it and the drainage route can tell different parts of the story. We connect those observations, define accessible investigation and set out the material and access requirements for the agreed work.",
@@ -822,8 +822,8 @@
             "zh": "为什么打胶后仍然漏水？"
           },
           "a": {
-            "en": "Check the earlier patch against the entry point, adjoining components, drains and substrate before defining the repair.",
-            "zh": "对照进水点、相邻构件、排水和基层核查原修补，再确定维修范围。"
+            "en": "The earlier patch may not cover the point where water enters. We check the patch, adjoining components, drainage and substrate before deciding what needs repair.",
+            "zh": "原先打胶的位置可能没封住真正的进水点。我们会检查原修补处、相邻构件、排水和基层，再判断需要修哪里。"
           }
         },
         {
@@ -832,8 +832,8 @@
             "zh": "天沟刚清理过，为什么大雨时仍然溢水？"
           },
           "a": {
-            "en": "Clearing the channel is one step. We also check the outlet, downpipe and downstream route. We price a local repair separately from work to address repeated backing up.",
-            "zh": "清理沟槽只是一步。我们还核对出口、落水管和下游路径，分别列明局部维修及处理反复回堵的工作。"
+            "en": "The outlet, downpipe or downstream drain can still restrict flow after the gutter channel is cleared. We check each part and price a local repair separately from work to address repeated backing up.",
+            "zh": "即使沟槽已清理，出水口、落水管或下游排水仍可能不畅。我们逐段检查，把局部维修和解决反复回堵所需的工作分开报价。"
           }
         },
         {
@@ -1252,8 +1252,8 @@
             "zh": "LED 闪烁需要换整盏灯吗？"
           },
           "a": {
-            "en": "Check the installed fitting, driver and controls before specifying the component to repair.",
-            "zh": "先检查实际安装的灯具、驱动器和控制，再确定维修部件。"
+            "en": "Not necessarily. We check the installed fitting, driver and controls to identify what needs attention.",
+            "zh": "不一定。我们检查现有灯具、驱动器和控制装置，再判断需要处理哪个部件。"
           }
         },
         {
@@ -1262,8 +1262,8 @@
             "zh": "可以保留部分区域继续营业吗？"
           },
           "a": {
-            "en": "We review the circuits, access and interruption requirements with your manager. Where the installation allows staged work, the plan identifies the areas available and unavailable at each stage.",
-            "zh": "我们与负责人核对回路、进场和停用要求；安装条件允许分区时，明确每阶段可用和暂停使用的区域。"
+            "en": "Yes, where the circuits and installation allow work to be staged. We discuss access and interruptions with your manager and set out which areas can stay open at each stage.",
+            "zh": "如果回路和安装条件允许分区施工，部分区域可以继续营业。我们会与负责人确认进场和停用要求，说明每个阶段哪些区域可以使用。"
           }
         },
         {
@@ -1691,8 +1691,8 @@
             "zh": "反复堵塞能否只再疏通一次？"
           },
           "a": {
-            "en": "Record where the fault recurs, what it affects and prior repair work. Define repairs against the findings.",
-            "zh": "记录故障复发位置、受影响部位及历次维修，再按检查结果列明维修范围。"
+            "en": "It depends on why the blockage keeps returning. We check where it recurs, what it affects and what was done before, then use the findings to decide what needs repair.",
+            "zh": "要看堵塞反复出现的原因。我们核对复发位置、受影响的设施和历次维修，再根据检查结果判断是否还需要修理。"
           }
         },
         {
@@ -1701,8 +1701,8 @@
             "zh": "调查与维修会分别报价吗？"
           },
           "a": {
-            "en": "For concealed faults, define the inspection scope first, then list parts, access and reinstatement based on the findings.",
-            "zh": "隐蔽故障先列出检查范围，再按结果安排配件、进场和复原。"
+            "en": "For a concealed fault, we first set out what needs to be inspected. Once we know what is wrong, we can quote the repair with the parts, access and any reinstatement it requires.",
+            "zh": "故障藏在看不见的地方时，我们会先说明要检查什么。查明问题后，再为维修报价，列明配件、进场和需要复原的部位。"
           }
         },
         {
@@ -2560,8 +2560,8 @@
             "zh": "闭门器故障是否需要换整扇门？"
           },
           "a": {
-            "en": "We first check the door, frame, hinges, fixing condition and the closer. The proposed work must suit the assembly and existing records, so the scope follows that assessment.",
-            "zh": "我们先检查门体、门框、铰链、固定状态和闭门器，再结合门组和现有记录确定处理范围。"
+            "en": "Not necessarily. We check the door, frame, hinges, fixings and closer before deciding what work suits the existing door assembly and its records.",
+            "zh": "不一定。我们先检查门扇、门框、铰链、固定点和闭门器，再结合整套门组及既有记录确定适用的维修。"
           }
         },
         {
@@ -3839,8 +3839,8 @@
             "zh": "所有外立面都适合高压清洗吗？"
           },
           "a": {
-            "en": "Check substrate, coating, joints and existing damage before setting the method. Base trial cleaning on guidance for the material.",
-            "zh": "检查基材、涂层、接缝及既有损伤后确定方法，按材料说明安排试洗。"
+            "en": "No. We check the substrate, coating, joints and existing damage before choosing a method. We plan any trial wash in line with the material guidance.",
+            "zh": "不是所有外立面都适合。我们检查基材、涂层、接缝和原有损伤后选择方法，并按材料说明安排试洗。"
           }
         },
         {
@@ -4673,8 +4673,8 @@
             "zh": "可以只修几个受影响车位吗？"
           },
           "a": {
-            "en": "We inspect the defect and surrounding conditions first. Where a local repair is appropriate, the scope identifies the affected bays, access and reopening requirements without assuming the whole car park needs work.",
-            "zh": "我们先检查缺陷及周边；适合局部修复时，明确车位、进场和开放要求。"
+            "en": "Yes, if the defect and surrounding surface are suitable for a local repair. We then agree which bays are affected, how we will access them and when they can reopen.",
+            "zh": "如果缺陷和周边地面适合局部修复，可以只修受影响的车位。我们会说明具体车位、进场安排及重新开放的条件。"
           }
         },
         {
@@ -5098,7 +5098,7 @@
           },
           "a": {
             "en": "We review the existing finish, patch position and agreed appearance. Preparation, matching and the boundary of repainting are confirmed in the scope rather than assumed to stop at the damaged area.",
-            "zh": "我们核对原饰面、修补位置和约定外观，明确基层处理、匹配及刷漆边界。"
+            "zh": "不一定。我们根据原饰面、修补位置和约定的外观，确定基层怎么处理、如何匹配饰面，以及刷漆需要做到哪里。"
           }
         },
         {
@@ -5506,8 +5506,8 @@
             "zh": "所有维修都能安排在退房和入住之间吗？"
           },
           "a": {
-            "en": "A local hardware adjustment can fit a confirmed room window. Drying, coating work or a shared drain can require a longer window or several rooms. We record which rooms can go back into use and what is still outstanding.",
-            "zh": "局部五金调整可按已确认的客房空档安排。干燥、涂装或共用排水作业可能需要更长时间或涉及多间客房。我们分列可交回房间和待跟进事项。"
+            "en": "No, it depends on the work. A local hardware adjustment may fit a confirmed gap between bookings. Drying, coating work or work on a shared drain can take longer or affect several rooms. We record which rooms can reopen and which still need work.",
+            "zh": "要看工作内容。局部五金调整可能赶得上已确认的退房与入住间隙。干燥、涂装或共用排水作业可能需要更长时间，也可能影响多间客房。我们会记录哪些房间可以恢复使用，哪些仍需跟进。"
           }
         },
         {
@@ -5782,7 +5782,7 @@
       },
       "deck": {
         "en": "We turn common-area defects into defined work packages, with location records, approved access and completion notes for your property representative.",
-        "zh": "我们将公共区域缺陷整理成明确工作包，为物业代表保留位置、获批进场安排和完工记录。"
+        "zh": "我们按位置整理公共区域的维修清单，记录物业代表批准的工作和进场安排，以及完工情况。"
       },
       "lead": {
         "en": "We begin with the relevant building areas and the scope approved by your representative. Entry doors, corridors, external surfaces and water-related defects are recorded by location. This gives the property team a clear basis for decisions, resident coordination and staged completion.",
@@ -7777,7 +7777,7 @@
             },
             {
               "en": "We record which bays are active, which doors form part of vehicle routes and where stock can be moved. A surface repair near a dock requires an agreed protection plan and a release point that warehouse staff can verify before resuming movements.",
-              "zh": "我们记录正在使用的装卸位、车辆路线上的门口和可腾挪存货的区域。码头附近的表面维修要确认现场防护与通行恢复条件，再由仓库人员核对后恢复使用。"
+              "zh": "我们会记下哪些装卸位正在使用、车辆经哪些门口通行，以及货物可以挪到哪里。装卸区附近如需修补地面，我们会先约定现场防护和恢复通行的条件，由仓库人员核对后再开放。"
             }
           ]
         }
@@ -7789,8 +7789,8 @@
             "zh": "屋面施工时下方货物可以保留吗？"
           },
           "a": {
-            "en": "Check the work area and the space below. Include stock protection and zone release conditions in the brief.",
-            "zh": "检查作业区及下方区域，在清单中列明货品保护和分区交还条件。"
+            "en": "It depends on the roof work and the space below. We check both and set out how stock will be protected and what needs to be checked before the area reopens.",
+            "zh": "要看屋面作业和下方空间的情况。我们会检查这两个区域，在清单里写明怎样保护货品、分区重新开放前要检查什么。"
           }
         },
         {
@@ -8062,8 +8062,8 @@
           "id": "industrial-work-packages",
           "layout": "table",
           "title": {
-            "en": "Define the package before attendance",
-            "zh": "进场前明确工作包"
+            "en": "What we agree before work starts",
+            "zh": "进场前确认施工范围"
           },
           "table": {
             "headers": [
@@ -8238,8 +8238,8 @@
             "zh": "这是否包括生产机械维修？"
           },
           "a": {
-            "en": "This page covers the agreed building, services and external-property work. We define that scope with your site contact and keep production-equipment requirements separate.",
-            "zh": "本页范围为已确认的建筑、设施及室外物业工作；我们与现场联系人明确这些项目，并将生产设备需求另行区分。"
+            "en": "No. We agree the building, facility and external maintenance work with your site contact. Any production equipment requirements sit outside that property work.",
+            "zh": "不包括。我们和现场联系人一起确认需要做的建筑、设施和室外物业维修。生产设备维修不在这份物业维修清单内。"
           }
         },
         {
@@ -8672,7 +8672,7 @@
           },
           "a": {
             "en": "We review the work list against access, materials and the available period. Tasks requiring curing, a service interruption or a return visit are identified before the sequence is agreed.",
-            "zh": "我们结合进场、材料和可用时段核对清单；需要固化、设施停用或再次进场的任务，会在确认工序前列明。"
+            "zh": "有合适时段时可以安排。我们会结合进场条件、材料和可用时间核对清单，并提前说明哪些工作需要固化、停用设施或另约进场。"
           }
         },
         {
@@ -9125,8 +9125,8 @@
             "zh": "沿海物业所有部位都按同一周期维护吗？"
           },
           "a": {
-            "en": "Set site-specific cleaning and review schedules for sheltered metal, moving hardware and drainage points.",
-            "zh": "按产品、暴露和使用情况为遮蔽金属、活动五金及排水点分别安排清洁与复查。"
+            "en": "No. We set cleaning and review intervals for sheltered metal, moving hardware and drainage points based on the product, exposure and use.",
+            "zh": "不必用同一个周期。我们按产品要求、暴露程度和使用情况，分别安排遮蔽处金属、活动五金和排水点的清洁与复查。"
           }
         },
         {
@@ -9549,8 +9549,8 @@
             "zh": "建筑以前漏过水，只清天沟够吗？"
           },
           "a": {
-            "en": "Review the leak history and list affected outlets, joints, roof details and downstream drains as separate work items.",
-            "zh": "核对漏水经过，分列受影响的出水口、接缝、屋面节点及下游排水项目。"
+            "en": "Not always. We look at when and where the building leaked, then check which outlets, joints, roof details and downstream drains need attention.",
+            "zh": "不一定。我们会查看以往何时、何处漏水，再分开检查出水口、接缝、屋面节点和下游排水。"
           }
         },
         {
@@ -9977,8 +9977,8 @@
             "zh": "表面工作结束后就可以重新售房吗？"
           },
           "a": {
-            "en": "Record drying, curing, operation checks and connected services against room release conditions.",
-            "zh": "按房间恢复使用的要求记录干燥、固化、功能检查和配套设施状态。"
+            "en": "Only when the room meets the agreed release conditions. We record drying or curing, operation checks and the status of connected services before handing it back.",
+            "zh": "要达到约定的交房条件后才可以。我们会记录干燥或固化情况、功能检查及配套设施状态，再交还客房。"
           }
         }
       ],
@@ -10394,8 +10394,8 @@
             "zh": "每项报告的缺陷都应直接作为维修写进一份报价吗？"
           },
           "a": {
-            "en": "We first classify what is sufficiently defined, what needs investigation and what is a separate improvement. They can appear in one organised proposal while retaining their different decisions and scope.",
-            "zh": "我们先区分已足够明确的维修、需要调查的项目和独立改善；可以放入一份有序方案，同时保留不同决定和范围。"
+            "en": "Not every reported defect is ready to quote as a repair. We can put confirmed repairs, items that need investigation and separate improvements in one proposal, with each item listed under the work or decision it needs.",
+            "zh": "不是每项缺陷都能直接按维修报价。已明确的维修、待排查的项目和独立改善项目，可以列在同一份方案里，分别写清需要做什么、哪些事项还要确认。"
           }
         },
         {
@@ -10807,8 +10807,8 @@
             "zh": "清洗露台能解决反复积水吗？"
           },
           "a": {
-            "en": "Cleaning addresses surface build-up. When the same spot ponds after rain, we check the inlet, falls and paving base before deciding on clearing, resetting paving or drainage work.",
-            "zh": "清洗处理表面污物。雨后同一位置反复积水时，我们先看雨水口、坡向和铺装基层，再确定疏通、重铺或排水施工范围。"
+            "en": "Cleaning can remove surface build-up. If rain leaves water in the same spot repeatedly, we check the inlet, falls and paving base before deciding whether to clear a blockage, reset the paving or carry out drainage work.",
+            "zh": "清洗能去除表面污物。若每次下雨都在同一处积水，我们会查看雨水口、坡向和铺装基层，再判断是疏通、重铺还是做排水维修。"
           }
         },
         {
@@ -10818,7 +10818,7 @@
           },
           "a": {
             "en": "We assess the surface and accessible water route first. Cleaning is scoped for suitable surfaces and deposits; damaged paving, underlying movement or a downstream issue needs its own assessment and work.",
-            "zh": "我们先核对地面及可到达水路。清洁针对适用表面和积存物；铺装损坏、基层位移或下游问题需分别检查和处理。"
+            "zh": "不一定。我们先检查地面和能到达的排水路线。适合清洁的表面和积存物可安排清洗，铺装损坏、基层位移或下游排水问题需要另行检查和处理。"
           }
         }
       ],
@@ -11274,8 +11274,8 @@
             "zh": "天花板水渍一定是屋顶漏水吗？"
           },
           "a": {
-            "en": "Compare timing and location with roof, plumbing, façade and condensate routes to establish the source.",
-            "zh": "结合时点与位置，对照屋面、水管、外立面及冷凝水路径查明来源。"
+            "en": "Not necessarily. We use the timing and location of the stain to check possible sources in the roof, plumbing, façade and condensate drainage.",
+            "zh": "不一定。我们根据水渍的位置和出现时间，排查屋面、水管、外立面和冷凝水排水，查明水从哪里来。"
           }
         },
         {
@@ -11445,8 +11445,8 @@
         "zh": "可以配合营业时间安排维修吗？"
       },
       "a": {
-        "en": "We discuss your opening hours, busy periods and access restrictions before booking. We agree the work sequence and confirm available attendance times, including any period when an area or service needs to be unavailable.",
-        "zh": "我们在预约前了解营业时间、繁忙时段和通行限制，确认工作顺序与可安排时间，并明确区域或系统需要暂停使用的时段。"
+        "en": "Yes, where the work and site allow. Before booking, we check your opening hours, busy periods and access restrictions. We then agree when we can work and any times an area or service needs to be out of use.",
+        "zh": "如果工作和现场条件允许，可以配合营业时间。预约前我们会了解营业时间、繁忙时段和通行限制，再约定施工时间，并说明哪些区域或设施需要暂停使用。"
       },
       "category": "planning",
       "id": "trading"
@@ -11458,7 +11458,7 @@
       },
       "a": {
         "en": "We work with your nominated representative to confirm the approved scope, site access and communication arrangements. We record the work completed and identify any additional items that need a separate decision.",
-        "zh": "我们与指定代表确认已批准范围、现场进出及沟通安排，记录完工内容，并列明需要单独决定的追加事项。"
+        "zh": "会。我们与您指定的物业代表确认已批准的工作、进场安排和沟通方式。完工后会留下记录，并说明哪些追加事项需要另行决定。"
       },
       "category": "planning",
       "id": "manager"
@@ -11469,8 +11469,8 @@
         "zh": "准备报价需要哪些资料？"
       },
       "a": {
-        "en": "We use the property address, type of premises, a description of the issue and any available photos or defect list. We also ask about access, operating hours and the person approving the work. We confirm where a site inspection or investigation is needed.",
-        "zh": "我们需要物业地址、场所类型、问题描述，以及现有照片或缺陷清单；同时核对进场条件、运营时间和确认工作的负责人，再说明是否需要现场检查或排查。"
+        "en": "Start with the property address, type of premises and a brief description of the problem. If you have photos or a defect list, keep them for the follow-up. We then discuss access, operating hours and who approves the work, and let you know if we need to inspect the site.",
+        "zh": "先告诉我们物业地址、场所类型和大致问题。已有照片或缺陷清单的，可以留到后续沟通时参考。我们再和您核对进场条件、营业时间及审批联系人，并说明是否需要现场检查或排查。"
       },
       "category": "planning",
       "id": "quote"
@@ -11494,7 +11494,7 @@
       },
       "a": {
         "en": "We include agreed photos and a summary of completed work in the handover. We identify treated areas, relevant service records and any items requiring further approval or attendance.",
-        "zh": "我们在交付中提供约定的照片和完工摘要，列明处理区域、相关服务记录，以及需要再次确认或进场的事项。"
+        "zh": "可以。我们会按约定提供完工照片和摘要，注明处理区域、相关服务记录，以及仍需确认或再次进场的事项。"
       },
       "category": "scope",
       "id": "handover"
@@ -11525,7 +11525,7 @@
       },
       "a": {
         "en": "We review previous leaks, roof and gutter condition and accessible drainage points, then agree a scope and attendance window. We include any access constraints and weather-dependent work stages in the plan.",
-        "zh": "我们核对既往漏水、屋面与天沟现状及可检查排水点，再确认范围和进场窗口，并将到达限制及受天气影响的工序纳入安排。"
+        "zh": "可以。我们会查看既往漏水、屋面与天沟现状以及可检查的排水点，再约定维护范围和进场时间。进场限制及受天气影响的工序也会写进安排。"
       },
       "category": "coastal",
       "id": "storms",
@@ -11581,8 +11581,8 @@
         "zh": "什么情况下照片足以初步确定范围？"
       },
       "a": {
-        "en": "Photograph the overall area and close-up to locate defects and access. Arrange an on-site check for concealed damage, leak paths and intermittent equipment faults.",
-        "zh": "用全景和近照记录缺陷及进场条件，安排现场核对隐蔽损伤、漏水路径和设备间歇故障。"
+        "en": "Overview and close-up photos can help us locate the fault and see how to access it. Where damage is concealed, the leak path is unclear or equipment fails intermittently, we arrange an on-site check.",
+        "zh": "全景和近照有助于我们初步判断故障位置及进场条件。遇到隐蔽损伤、漏水路径不明或设备间歇故障时，我们会安排到现场检查。"
       }
     },
     {
@@ -11593,8 +11593,8 @@
         "zh": "报价应写清哪些内容？"
       },
       "a": {
-        "en": "Check whether materials, access equipment, protection, waste handling, reinstatement and another visit are included. Ask how any investigation or assumptions are shown.",
-        "zh": "核对材料、进场设备、保护、废物处理、恢复及再次进场是否包含。请确认调查工作和报价假设如何列明。"
+        "en": "The quote sets out which materials, access equipment, protection, waste handling, reinstatement and return visits are included. It also explains any investigation and the conditions the price is based on.",
+        "zh": "报价会写清包含哪些材料、进场设备、防护、废物处理、复原和再次进场工作，也会说明调查项目及报价依据的现场条件。"
       }
     },
     {
@@ -11606,7 +11606,7 @@
       },
       "a": {
         "en": "We agree which steps depend on others, such as resolving water entry before restoring a ceiling, then identify the contact for access, isolation and approvals.",
-        "zh": "我们先确认工序依赖关系，例如先处理水进入的问题再恢复吊顶，再明确进场、停用及批准的联系人。"
+        "zh": "我们会先排好工序，例如先处理渗水，再恢复吊顶。随后与现场联系人确认谁负责进场、设备停用和审批。"
       }
     },
     {
@@ -11617,8 +11617,8 @@
         "zh": "需要钥匙、货梯或停用时怎么办？"
       },
       "a": {
-        "en": "List the site contact, booking lead time, affected areas and acceptable windows. Agree the notifications or approvals before the visit is confirmed.",
-        "zh": "列明现场联系人、预约提前量、影响区域和可接受时段。确认进场前约定通知或审批事项。"
+        "en": "We check who to speak to on site, how much notice is needed, which areas are affected and what times work. Before we confirm the visit, we agree who will handle any notices or approvals.",
+        "zh": "我们会先确认现场联系人、需要提前多久预约、受影响区域和可用时段。确认进场前，会约定由谁发通知或办理相关审批。"
       }
     },
     {
