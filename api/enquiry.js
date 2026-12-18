@@ -134,6 +134,7 @@ async function enquiry(req, res) {
   const from = process.env.RESEND_FROM_EMAIL;
   if (!apiKey || !from) return res.status(503).json({ accepted: false });
   const accepted = await sendEmail(apiKey, key, 'enquiry', {
+    tags: resendLeadTags(headers, key),
     from, to: [RECIPIENT], reply_to: form.email,
     subject: 'Ellis Gold Coast — Website enquiry', text: emailText(form)
   }, 10000);
@@ -144,3 +145,25 @@ async function enquiry(req, res) {
 }
 
 module.exports = enquiry;
+
+// Keep attribution on the Resend request, separate from the visible message.
+function resendLeadTags(headers, reference) {
+  const read = (name) => {
+    if (!headers) return '';
+    if (typeof globalThis.Headers !== 'undefined' && headers instanceof globalThis.Headers) return headers.get(name) || '';
+    const value = headers[name];
+    return typeof value === 'string' ? value : '';
+  };
+  const label = (value) => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,69}$/i.test(value)
+    && !/\d{7}/.test(value) ? value.toLowerCase() : 'unknown';
+
+  const tags = [
+    { name: 'lead_site', value: 'gold-coast-commercial-maintenance' },
+    { name: 'lead_source', value: label(read('x-enquiry-source')) },
+    { name: 'lead_medium', value: label(read('x-enquiry-medium')) }
+  ];
+  if (typeof reference === 'string' && /^[a-z0-9_-]{8,80}$/i.test(reference)) {
+    tags.push({ name: 'lead_id', value: reference });
+  }
+  return tags;
+}
